@@ -1,8 +1,12 @@
-== Global Poverty and Practice Organizations ==
+# Table of Contents
 
-This page is mainly for developers.
+* [Introduction](#introduction)
+* [What You Need](#what-you-need)
+* [Initial Set Up](#initial-set-up)
+* [Install GPPORGS on a server](#install-on-server)
 
-== Develop GPPORGS locally ==
+# Introduction
+This is a quick and easy way to start developing GPPORGS using java, maven, and git on Mac. It uses maven's embedded-tomcat server and mysql database.
 
 # What You Need
 * A Mac or Windows PC running Windows 10 with admin permission
@@ -32,31 +36,16 @@ $ brew install git
   $ source ~/.bash_profile
 ```
 
-**Windows**:<br/>
-Enable Developer Mode http://www.windowscentral.com/how-install-bash-shell-command-line-windows-10
-
-When installing Git, make sure that you also install the Git Bash tool 
-
-Add new JAVA_HOME variable and point to your jdk:
-[[https://cloud.githubusercontent.com/assets/119416/24226912/ad8058e2-0f26-11e7-81dd-6a689e2b284e.png]]
-
-Add path_to_maven_install\bin to your path:
-[[https://cloud.githubusercontent.com/assets/119416/24226919/bca56010-0f26-11e7-8479-f2314d9ecf08.png]]
-
-Verify that you have the correct settings:
-[[https://cloud.githubusercontent.com/assets/119416/24226926/c26b04aa-0f26-11e7-90de-97e516b8f222.png]]
-
-
 2. Clone GPPORGS project
 ```
  $ git clone https://github.com/vkorir/gpporgs.git
  Cloning into 'gpporgs'...
- remote: Reusing existing pack: 12456, done.
- remote: Counting objects: 165, done.
- remote: Compressing objects: 100% (112/112), done.
- remote: Total 12621 (delta 64), reused 151 (delta 50)
- Receiving objects: 100% (12621/12621), 158.19 MiB | 2.56 MiB/s, done.
- Resolving deltas: 100% (4890/4890), done.
+ remote: Reusing existing pack: ..., done.
+ remote: Counting objects: ..., done.
+ remote: Compressing objects: 100% (.../...), done.
+ remote: Total ... (delta ...), reused ... (delta ...)
+ Receiving objects: 100% (.../...), ... MiB | ... MiB/s, done.
+ Resolving deltas: 100% (.../...), done.
  Checking connectivity... done
 ```
 3 Install node dependencies
@@ -69,4 +58,4 @@ Verify that you have the correct settings:
  WISE $ chmod u+x gpporgs.sh
 ```
 
-== Install GPPORGS on a server ==
+# Install On Server
