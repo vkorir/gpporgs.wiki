@@ -61,25 +61,25 @@ $ brew install git
 # Deploying to the Blum server
 1. Generate the client production files (this must be run before generating the war file)
 ```
-> $ cd client
+$ cd client
 gpporgs/client$ ng build --prod --base-href ./
 ```
 2. Generate deployable war file from the server
 ```
-> $ cd server
-> gpporgs/server$ mvn clean package
+$ cd server
+gpporgs/server$ mvn clean package
 ```
 3. If you made any changes to the tables structure, generate a new mysql dump
 ```
-> $ mysqldump -u [mysql username] -p --databases rateandreview_dev > rateandreview_dev.sql
+$ mysqldump -u [mysql username] -p --databases rateandreview_dev > rateandreview_dev.sql
 ```
 4. Copy the files to Blum server. If you don't have credentials email Lars (larsrohr@eecs.berkeley.edu)
 ```
-> gpporgs/server$ scp rateandreview_dev.sql target/gpporgs.war [blum username]@blumweb1.berkeley.edu:/home/[blum username]
+gpporgs/server$ scp rateandreview_dev.sql target/gpporgs.war [blum username]@blumweb1.berkeley.edu:/home/[blum username]
 ```
 5. ssh into the Blum server and replace the old files
 ```
-> gpporgs/server$ ssh [username]@blumweb1.berkeley.edu
+gpporgs/server$ ssh [username]@blumweb1.berkeley.edu
 [[blum username]@blumweb1 ~]$
 ```
 6. Find the pid of the currently running website and kill it before replacing the old files
