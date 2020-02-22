@@ -50,13 +50,18 @@ $ brew install git
 ```
 3 Install node dependencies
 ```
- $ npm install
+ $ cd gpporgs/client
+ cd gpporgs/client$ npm install
 ```
-4. Make gpporgs.sh script file executable
+4. Start the client application
 ```
- $ cd gpporgs
- gpporgs $ chmod u+x gpporgs.sh
+ gpporgs/client$ ng serve
 ```
+5. Open a new terminal session and start the server
+```
+gpporgs/server$ mvn spring-boot:run
+```
+6. Go to http://localhost:4200
 
 # Install on Server
 1. Generate the client production files (this must be run before generating the war file)
