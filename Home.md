@@ -58,4 +58,43 @@ $ brew install git
  gpporgs $ chmod u+x gpporgs.sh
 ```
 
-# Install On Server
+# Deploying to the Blum server
+1. Generate the client production files (this must be run before generating the war file)
+```
+$ cd client
+gpporgs/client $ ng build --prod --base-href ./
+```
+2. Generate deployable war file from the server
+```
+$ cd server
+gpporgs/server $ mvn clean package
+```
+3. If you made any changes to the tables structure, generate a new mysql dump
+```
+$ mysqldump -u [mysql username] -p --databases rateandreview_dev > rateandreview_dev.sql
+```
+4. Copy the files to Blum server. If you don't have credentials email Lars (larsrohr@eecs.berkeley.edu)
+```
+gpporgs/server $ scp rateandreview_dev.sql target/gpporgs.war [blum username]@blumweb1.berkeley.edu:/home/[blum username]
+```
+5. ssh into the Blum server and replace the old files
+```
+gpporgs/server $ ssh [username]@blumweb1.berkeley.edu
+[[blum username]@blumweb1 ~]$
+```
+6. Find the pid of the currently running website and kill it before replacing the old files
+```
+[[blum username]@blumweb1 ~]$ sudo netstat -lntp | grep -w ':8080'
+tcp        0      0 :::8080                     :::*                        LISTEN      [pid]/java
+[[blum username]@blumweb1 ~]$ kill [pid]
+```
+7. Replace mysql tables and data
+```
+[[blum username]@blumweb1 ~]$ mysql -u [mysql username] -p rateandreview_dev < rateandreview_dev.sql
+```
+8. Replace the war file and restart the web server from the dev root directory
+```
+[[blum username]@blumweb1 ~]$ sudo cp gpporgs.war /project/eecs/blumcenter/www/gpporgs/dev/gpporgs.war
+[[blum username]@blumweb1 ~]$ java -jar gpporgs.war |& tee -a /tmp/gpporgs.log &
+```
+
