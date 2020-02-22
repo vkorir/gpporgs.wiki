@@ -3,7 +3,7 @@
 * [Introduction](#introduction)
 * [What You Need](#what-you-need)
 * [Initial Set Up](#initial-set-up)
-* [Install on a server](#install-on-server)
+* [Install on server](#install-on-server)
 
 # Introduction
 This is a quick and easy way to start developing GPPORGS using java, maven, and git on Mac. It uses maven's embedded-tomcat server and mysql database.
@@ -58,7 +58,7 @@ $ brew install git
  gpporgs $ chmod u+x gpporgs.sh
 ```
 
-# Install on a server
+# Install on Server
 1. Generate the client production files (this must be run before generating the war file)
 ```
 $ cd client
