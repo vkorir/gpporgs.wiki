@@ -58,7 +58,7 @@ $ brew install git
  gpporgs $ chmod u+x gpporgs.sh
 ```
 
-# Install on the server
+# Install on a server
 1. Generate the client production files (this must be run before generating the war file)
 ```
 $ cd client
