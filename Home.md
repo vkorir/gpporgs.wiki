@@ -91,7 +91,7 @@ gpporgs/server$ ssh [username]@blumweb1.berkeley.edu
 6. Find the pid of the currently running website and kill it before replacing the old files
 ```
 [[blum username]@blumweb1 ~]$ sudo netstat -lntp | grep -w ':8080'
-tcp        0      0 :::8080                     :::*                        LISTEN      [pid]/java
+tcp   0   0 :::8080      :::*       LISTEN      [pid]/java
 [[blum username]@blumweb1 ~]$ kill [pid]
 ```
 7. Replace mysql tables and data
