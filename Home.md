@@ -14,14 +14,14 @@ This is a quick and easy way to start developing GPPORGS using java, maven, and 
 * [[Maven 3.6+|http://maven.apache.org/download.cgi]]
 * [[Git 2.20+|http://git-scm.com/downloads]]
 * [[Node v11.9+|https://nodejs.org]]
-* [[MySQL v5.7|https://dev.mysql.com/doc/mysql-osx-excerpt/5.7/en/osx-installation-pkg.html]]
+* [[MySQL v5.7+|https://dev.mysql.com/doc/mysql-osx-excerpt/5.7/en/osx-installation-pkg.html]]
 
 For mac users, it may be easiest to use [[brew|https://brew.sh]] to install the dependencies. 
 ```
 $ brew install maven
 $ brew install node
 $ brew install git
-...
+$ brew install mysql
 ```
 
 # Initial Set Up
@@ -52,7 +52,7 @@ $ brew install git
 3 Install node dependencies
 ```
  $ cd gpporgs/client
- cd gpporgs/client$ npm install
+ gpporgs/client$ npm install
 ```
 4. Start the client application
 ```
