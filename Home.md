@@ -3,6 +3,7 @@
 * [Introduction](#introduction)
 * [What You Need](#what-you-need)
 * [Initial Set Up](#initial-set-up)
+* [Running Locally](#running-locally)
 * [Install on Server](#install-on-server)
 
 # Introduction
@@ -37,7 +38,16 @@ $ brew install mysql
   $ source ~/.bash_profile
 ```
 
-2. Clone GPPORGS project
+2. Create mysql database, user, and grant privileges
+```
+$ mysql -u root -p
+(you will be prompted for a password, enter if you set it)
+mysql> create database rateandreview_dev;
+mysql> create user 'rarudev'@'localhost' identified by 'Rr8&RevGPPwebbz'
+mysql> grant all privileges on rateandreview_dev.* to 'rarudev'@'localhost'
+```
+
+3. Clone GPPORGS project
 ```
  $ git clone https://github.com/vkorir/gpporgs.git
  Cloning into 'gpporgs'...
@@ -49,14 +59,14 @@ $ brew install mysql
  Resolving deltas: 100% (.../...), done.
  Checking connectivity... done
 ```
-3 Install node dependencies
+4. Install node dependencies
 ```
  $ cd gpporgs/client
- gpporgs/client$ npm install
+ gpporgs/client $ npm install
 ```
-4. Start the client application
+5. Start the client application
 ```
- gpporgs/client$ ng serve
+ gpporgs/client $ ng serve
 ```
 5. Open a new terminal session and start the server
 ```
@@ -65,40 +75,38 @@ gpporgs/server$ mvn spring-boot:run
 6. Go to http://localhost:4200
 
 # Install on Server
-1. Generate the client production files (this must be run before generating the war file)
+1. Generate the client production files then build a deployable war file
 ```
 $ cd client
-gpporgs/client$ ng build --prod --base-href ./
+gpporgs/client $ ng build --prod --base-href ./
+gpporgs/client $ cd ../server
+gpporgs/server $ mvn clean package 
 ```
-2. Generate deployable war file from the server
 ```
-$ cd server
-gpporgs/server$ mvn clean package
-```
-3. If you made any changes to the tables structure, generate a new mysql dump
+2. If you made any changes to the tables structure, generate a new mysql dump
 ```
 $ mysqldump -u [mysql username] -p --databases rateandreview_dev > rateandreview_dev.sql
 ```
-4. Copy the files to Blum server. If you don't have credentials email Lars (larsrohr@eecs.berkeley.edu)
+3. Copy the files to Blum server. If you don't have credentials email Lars (larsrohr@eecs.berkeley.edu)
 ```
-gpporgs/server$ scp rateandreview_dev.sql target/gpporgs.war [blum username]@blumweb1.berkeley.edu:/home/[blum username]
+gpporgs/server $ scp rateandreview_dev.sql target/gpporgs.war [blum username]@blumweb1.berkeley.edu:/home/[blum username]
 ```
-5. ssh into the Blum server and replace the old files
+4. ssh into the Blum server and replace the old files
 ```
-gpporgs/server$ ssh [username]@blumweb1.berkeley.edu
+gpporgs/server $ ssh [username]@blumweb1.berkeley.edu
 [[blum username]@blumweb1 ~]$
 ```
-6. Find the pid of the currently running website and kill it before replacing the old files
+5. Find the pid of the currently running website and kill it before replacing the old files
 ```
 [[blum username]@blumweb1 ~]$ sudo netstat -lntp | grep -w ':8080'
 tcp   0   0 :::8080      :::*       LISTEN      [pid]/java
 [[blum username]@blumweb1 ~]$ kill [pid]
 ```
-7. Replace mysql tables and data
+6. Replace mysql tables and data
 ```
 [[blum username]@blumweb1 ~]$ mysql -u [mysql username] -p rateandreview_dev < rateandreview_dev.sql
 ```
-8. Replace the war file and restart the web server from the dev root directory
+7. Replace the war file and restart the web server from the dev root directory
 ```
 [[blum username]@blumweb1 ~]$ sudo cp gpporgs.war /project/eecs/blumcenter/www/gpporgs/dev/gpporgs.war
 [[blum username]@blumweb1 ~]$ java -jar gpporgs.war |& tee -a /tmp/gpporgs.log &
