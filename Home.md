@@ -58,17 +58,19 @@ mysql> create database rateandreview_dev;
 mysql> create user 'rarudev'@'localhost' identified by 'Rr8&RevGPPwebbz'
 mysql> grant all privileges on rateandreview_dev.* to 'rarudev'@'localhost'
 mysql> \quit
-$ cd gpporgs/client
+$ cd gpporgs
+$ mysql -u rarudev -p rateandreview_dev < server/src/main/resources/gpporgs_db_init.sql
+$ cd client
 gpporgs/client $ npm install
 ```
 
 4. Start the client applications
 ```
- gpporgs/client $ ng serve
+gpporgs/client $ ng serve
 ```
 5. Open a new terminal session and start the server
 ```
-gpporgs/server$ mvn spring-boot:run
+gpporgs/server $ mvn spring-boot:run
 ```
 6. Go to http://localhost:4200
 
