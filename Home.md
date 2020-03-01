@@ -17,7 +17,7 @@ This is a quick and easy way to start developing GPPORGS using java, maven, and 
 * [[MySQL v5.7+|https://dev.mysql.com/doc/mysql-osx-excerpt/5.7/en/osx-installation-pkg.html]]
 
 For mac users, it may be easiest to use [[brew|https://brew.sh]] to install the dependencies. 
-```shell
+```
 $ brew install maven
 $ brew install node
 $ brew install git
