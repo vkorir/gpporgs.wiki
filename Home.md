@@ -57,7 +57,6 @@ $ mysql -u root -p
 mysql> create database rateandreview_dev;
 mysql> create user 'rarudev'@'localhost' identified by 'Rr8&RevGPPwebbz';
 mysql> grant all privileges on rateandreview_dev.* to 'rarudev'@'localhost';
-mysql> insert into users value (default, '[your berkeley email]', default, default, default, default, 1577865600000, default);
 mysql> \quit
 $ cd gpporgs
 $ mysql -u rarudev -p rateandreview_dev < server/src/main/resources/gpporgs_db_init.sql
@@ -65,15 +64,22 @@ $ cd client
 gpporgs/client $ npm install
 ```
 
-4. Start the client applications
+4. Add your berkeley email with admin privileges to the database so that you can log in
+```
+$ mysql -u rarudev -p rateandreview_dev
+mysql> insert into users value (default, ['your berkeley email'], true, default, default, default, 1577865600000, default);
+mysql> \quit
+```
+
+5. Start the client applications
 ```
 gpporgs/client $ ng serve
 ```
-5. Open a new terminal session and start the server
+6. Open a new terminal session and start the server
 ```
 gpporgs/server $ mvn spring-boot:run
 ```
-6. Go to http://localhost:4200
+7. Go to http://localhost:4200
 
 # Install on Server
 
