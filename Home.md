@@ -55,8 +55,8 @@ $ git clone https://github.com/vkorir/gpporgs.git
 $ mysql -u root -p
 (you will be prompted for a password, enter if you set it)
 mysql> create database rateandreview_dev;
-mysql> create user 'rarudev'@'localhost' identified by 'Rr8&RevGPPwebbz'
-mysql> grant all privileges on rateandreview_dev.* to 'rarudev'@'localhost'
+mysql> create user 'rarudev'@'localhost' identified by 'Rr8&RevGPPwebbz';
+mysql> grant all privileges on rateandreview_dev.* to 'rarudev'@'localhost';
 mysql> \quit
 $ cd gpporgs
 $ mysql -u rarudev -p rateandreview_dev < server/src/main/resources/gpporgs_db_init.sql
