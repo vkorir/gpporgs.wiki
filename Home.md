@@ -57,6 +57,7 @@ $ mysql -u root -p
 mysql> create database rateandreview_dev;
 mysql> create user 'rarudev'@'localhost' identified by 'Rr8&RevGPPwebbz';
 mysql> grant all privileges on rateandreview_dev.* to 'rarudev'@'localhost';
+mysql> insert into users value (default, '[your berkeley email]', default, default, default, default, 1577865600000, default);
 mysql> \quit
 $ cd gpporgs
 $ mysql -u rarudev -p rateandreview_dev < server/src/main/resources/gpporgs_db_init.sql
