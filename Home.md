@@ -5,6 +5,7 @@
 * [Initial Set Up](#initial-set-up)
 * [Install on Server](#install-on-server)
 
+
 # Introduction
 This is a quick and easy way to start developing GPPORGS using java, maven, and git on Mac. It uses maven's embedded-tomcat server and mysql database.
 
